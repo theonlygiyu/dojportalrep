@@ -1,0 +1,72 @@
+{
+  "iteration": 1,
+  "summary": "6/6 backend tests passed (3 files), 5/5 browser checks passed (1 re-verified on public preview URL). All 6 acceptance criteria exercised.",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {
+      "note": "test-civilian-session-token had expired in Mongo (TTL) when first checked; re-ran `python make_test_session.py` per briefing instructions to refresh both test sessions before running backend tests. Not an application bug, just environment setup housekeeping.",
+      "severity": "info"
+    }
+  ],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "User report 'Connection to discord failed': bot_not_in_guild callback error shows heading, stripped message, and bot-invite-help with correct invite link",
+      "name": "discord-connect-bot-not-in-guild",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Mocked POST /api/auth/discord/callback -> 502 bot_not_in_guild. connect-error heading = \"Bot isn't in the server yet\"; connect-error-message had prefix stripped; bot-invite-help visible; bot-invite-link href='https://discord.com/oauth2/authorize?client_id=...&scope=bot&...'. Also re-ran successfully against public preview URL https://empirerp-roles--85mk6fid.preview.emergentagent.com."
+    },
+    {
+      "criterion": "Iframe/waiting flow surfaces the real failure reason (claim 400 bot_not_in_guild)",
+      "name": "discord-connect-waiting-claim-failure",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Embedded /discord-connect in an iframe (window.self!==window.top) so handleConnect() takes the real inIframe branch; mocked GET /api/auth/discord/url to return state='test-failed-state'; clicked discord-connect-btn -> connect-waiting shown; clicked check-connection-btn -> real backend POST /api/auth/discord/claim {state:'test-failed-state'} returned 400 bot_not_in_guild (seeded oauth_states doc, verified unmutated status='failed' after run); UI showed connect-error with bot-invite-help."
+    },
+    {
+      "criterion": "Iframe/waiting flow surfaces the real failure reason (API evidence)",
+      "name": "test_claim_seeded_failed_state_returns_bot_not_in_guild",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/auth/discord/claim {state:'test-failed-state'} -> 400 {detail:\"bot_not_in_guild: The DOJ Portal bot isn't in the Empire RP server yet...\"}. Also POST with unknown state -> 400 'This sign-in link is invalid or was already used.'"
+    },
+    {
+      "criterion": "Not-in-guild member still gets the join-server message",
+      "name": "discord-connect-not-in-guild",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Mocked POST /api/auth/discord/callback -> 403 not_in_guild. connect-error heading = 'Join the Empire RP server first'; bot-invite-help count=0."
+    },
+    {
+      "criterion": "Redirect error still shows the redirect URI helper",
+      "name": "discord-connect-redirect-uri-help",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Mocked POST /api/auth/discord/callback -> 400 'Discord rejected the sign-in (invalid_grant): Invalid \"redirect_uri\" in request.'; redirect-uri-help visible."
+    },
+    {
+      "criterion": "GET /api/auth/config",
+      "name": "test_auth_config_configured_with_bot_invite_url",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/auth/config -> 200 {configured:true, missing:[], bot_invite_url:'https://discord.com/oauth2/authorize?client_id=1568934884800602253&scope=bot&permissions=0&guild_id=...'}"
+    },
+    {
+      "criterion": "Regression: judge session flow still works",
+      "name": "judge-dashboard-and-cases-regression",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Set cookie doj_session=test-judge-session-token; /dashboard -> profile-role-badge text='Judge'; /cases -> case-row-SA-2026-0001 visible."
+    },
+    {
+      "criterion": "Regression: judge session flow still works (API evidence + civilian rejection)",
+      "name": "test_tscheck_judge_session_regression",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/auth/me (judge cookie) -> 200 role='judge'. GET /api/cases (judge cookie) -> 200, includes SA-2026-0001..0003. GET /api/cases (civilian cookie) -> 403."
+    }
+  ]
+}

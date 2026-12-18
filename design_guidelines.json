@@ -1,0 +1,160 @@
+{
+  "theme": "dark",
+  "archetype": "The Old Money Tech & Swiss High-Contrast hybrid (San Andreas Department of Justice aesthetic - authoritative, deep obsidian slate, rich burnished amber/gold judicial accent, crisp clean mono and display sans)",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B0F17",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "link": "#F59E0B",
+          "error": "#EF4444",
+          "success": "#10B981",
+          "warning": "#F59E0B"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#111827",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1F2937",
+          "accent_highlight": "#D97706"
+        }
+      },
+      {
+        "name": "card_subtle",
+        "kind": "solid",
+        "bg": "#1A2234",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0B0F17",
+        "on_bg_muted": "#475569"
+      },
+      {
+        "name": "hero",
+        "kind": "solid",
+        "bg": "#0F172A",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#CBD5E1",
+        "roles": {
+          "badge_judge": "#FEF3C7",
+          "badge_lscso": "#DBEAFE",
+          "badge_civilian": "#E2E8F0"
+        }
+      },
+      {
+        "name": "discord_button",
+        "kind": "solid",
+        "bg": "#5865F2",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E0E7FF"
+      },
+      {
+        "name": "badge_judge_bg",
+        "kind": "solid",
+        "bg": "#78350F",
+        "on_bg": "#FEF3C7",
+        "on_bg_muted": "#FDE68A"
+      },
+      {
+        "name": "badge_lscso_bg",
+        "kind": "solid",
+        "bg": "#1E3A8A",
+        "on_bg": "#DBEAFE",
+        "on_bg_muted": "#BFDBFE"
+      },
+      {
+        "name": "badge_civ_bg",
+        "kind": "solid",
+        "bg": "#334155",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#CBD5E1"
+      }
+    ],
+    "accent": "#F59E0B",
+    "on_accent": "#000000",
+    "discord_blurple": "#5865F2",
+    "on_discord_blurple": "#FFFFFF"
+  },
+  "typography": {
+    "font_family_heading": "Outfit Variable, sans-serif",
+    "font_family_body": "DM Sans Variable, sans-serif",
+    "font_family_mono": "JetBrains Mono Variable, monospace",
+    "css_font_import": "@import \"@fontsource-variable/outfit\";\n@import \"@fontsource-variable/dm-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";",
+    "scale_px": {
+      "display": 52,
+      "h1": 40,
+      "h2": 30,
+      "h3": 22,
+      "body": 16,
+      "caption": 14
+    }
+  },
+  "entry_surfaces": {
+    "/": "split judicial hero — official San Andreas Department of Justice badge & positioning left, interactive Discord OAuth simulator & role permission card right",
+    "/login": "split judicial hero — official San Andreas Department of Justice badge & positioning left, interactive Discord OAuth simulator & role permission card right",
+    "/dashboard": "command center — top judicial credential ribbon, active role authority panel, quick case statistics, and quick navigation actions",
+    "/cases": "dense judicial docket — search filter bar, status toggles (All/Open/Closed), role-restricted creation CTA, and structured criminal/civil case data grid",
+    "/cases/new": "official filing docket form — formal legal structure with case number generator, defendant details, penal charges selector, and evidence summary",
+    "/cases/:id": "formal case dossier — presiding judge badge, full charge breakdown, interactive ruling recorder modal/drawer, verdict seal, and judge notes timeline"
+  },
+  "visual_enhancers": {
+    "texture": "Subtle dark slate noise with golden seal accents and legal parchment styling for official rulings",
+    "borders": "1px crisp architectural borders (`border-slate-800/80` and `hover:border-amber-500/40`)",
+    "badges": "Gilded amber seal for Presiding Judge, Tactical Blue for LSCSO, Steel Slate for Civilian",
+    "gavel_glow": "Ambient gold inner shadow for active judicial rulings and formal stamps",
+    "verdict_stamps": "Embossed retro-judicial stamps for 'GUILTY', 'NOT GUILTY', 'DISMISSED', and 'SETTLED' rulings"
+  },
+  "image_urls": [
+    {
+      "category": "hero_background",
+      "description": "Lady Justice statue atop courthouse facade for the DOJ portal header branding",
+      "image_url": "https://images.unsplash.com/photo-1788784519586-0a14c5b55f0a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxjb3VydGhvdXNlJTIwanVzdGljZSUyMGdhdmVsJTIwbGF3fGVufDB8fHx8MTc5NDI1ODcyM3ww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "gavel_accent",
+      "description": "Hardwood judicial gavel for case detail and ruling decision panels",
+      "image_url": "https://images.unsplash.com/photo-1593115057322-e94b77572f20?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxjb3VydGhvdXNlJTIwanVzdGljZSUyMGdhdmVsJTIwbGF3fGVufDB8fHx8MTc5NDI1ODcyM3ww&ixlib=rb-4.1.0&q=85"
+    }
+  ],
+  "motion": {
+    "transitions": "transition-colors duration-150 ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+    "ruling_stamp_animation": "scale-110 rotate-[-4deg] animate-in fade-in duration-300",
+    "respect_reduced_motion": true
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "apca_contrast": "All text tokens exceed 4.5:1 on their declared background surfaces",
+    "data_testid_required": true,
+    "interactive_outlines": "focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+  },
+  "component_structure": {
+    "DiscordConnect": "frontend/src/components/auth/DiscordConnect.tsx - supports all 6 states: idle, loading, waiting (opened discord in new tab with check connection), success, error (redirect URI helper & server join reminder), already connected, and quick role switcher for testing (Judge / LSCSO / Civilian / Unenrolled)",
+    "Navbar": "frontend/src/components/layout/Navbar.tsx - Official seal, navigation links (Dashboard, Case Archive, Penal Code, Role Status), user avatar + role badge, and sign out button with endSession()",
+    "Dashboard": "frontend/src/pages/Dashboard.tsx - Profile card, Discord metadata, clearance level breakdown, active cases overview, recent judgments",
+    "CaseArchive": "frontend/src/pages/CaseArchive.tsx - Filterable case table with search by case #, title, defendant, charges, presiding judge, and status tabs",
+    "CaseDetail": "frontend/src/pages/CaseDetail.tsx - Comprehensive legal dossier, defendant info, charge list, official ruling component with stamp, judge notes, edit case modal, and ruling update form (restricted to Judges)",
+    "CaseForm": "frontend/src/components/cases/CaseFormModal.tsx - Case creation and update dialog with validated charges and autofilled case reference numbers",
+    "RulingEditor": "frontend/src/components/cases/RulingEditorModal.tsx - Official verdict selector (Guilty, Not Guilty, Dismissed, Settlement), sentence breakdown, fine amount, prison term in months, and official judge seal"
+  },
+  "instructions_to_main_agent": [
+    "1. In `frontend/src/index.css`, import `@fontsource-variable/outfit`, `@fontsource-variable/dm-sans`, and `@fontsource-variable/jetbrains-mono`. Set `--font-heading: 'Outfit Variable', sans-serif;` and `--font-sans: 'DM Sans Variable', sans-serif;`.",
+    "2. Implement realistic Discord OAuth connection flow with all required states: 'idle' (Connect button with #5865F2 Blurple), 'loading', 'waiting' (tab open state with 'I have authorized' trigger), 'success' (verified role display), 'error' (clear helpful error showing Discord Dev Portal redirect URI info, plus 'Not in Empire RP server' alert), and 'already connected'.",
+    "3. Implement instant Role Switcher / Demo Simulator so reviewers and users can test all 3 permission tiers (Judge [Full case & ruling edit rights], LSCSO [Case creation and view], Civilian [Public archive view only]).",
+    "4. Seed rich, immersive roleplay case data (e.g., 'State of San Andreas v. Marcus Vance - Bank Robbery & Evading', 'State v. Jackson Reed - Grand Theft Auto & Weapon Possession', 'City of Los Santos v. Union Depository Heist Conspiracy') with realistic charges, presiding judges, sentencing, and verdict stamps.",
+    "5. Every key button and input must include descriptive `data-testid` attributes (e.g. `data-testid=\"discord-connect-btn\"`, `data-testid=\"case-search-input\"`, `data-testid=\"verdict-select\"`, `data-testid=\"sign-out-btn\"`).",
+    "6. Ensure all sign out buttons trigger `await endSession()` from `lib/session.ts` and navigate smoothly."
+  ]
+}
